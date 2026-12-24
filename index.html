@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Pay Gateway</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 18px;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 450px;
+  margin: 35px auto;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+.subtitle {
+  color: #9ca3af;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #171f33;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #cbd5e1;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #35415b;
+  background: #0b1020;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 22px;
+  background: #d5a84b;
+  color: #111827;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  background: #24334b;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Crypto Pay Gateway</h1>
+<p class="subtitle">Simple and secure cryptocurrency payments.</p>
+
+<div class="card">
+
+<h3>Create Payment Request</h3>
+
+<label>Payment Amount</label>
+<input type="number" id="amount" placeholder="Enter amount" min="0.01" step="any">
+
+<label>Select Cryptocurrency</label>
+<select id="crypto">
+<option value="USDT">USDT</option>
+<option value="BTC">Bitcoin (BTC)</option>
+</select>
+
+<label>Network</label>
+<select id="network">
+<option value="BEP20">BNB Smart Chain (BEP20)</option>
+<option value="Bitcoin">Bitcoin Network</option>
+</select>
+
+<button onclick="createPayment()">Create Payment</button>
+
+<div class="result" id="result">
+<h3>Payment Request Created</h3>
+<p id="details"></p>
+<p>Demo interface only. No payment has been received or verified.</p>
+</div>
+
+</div>
+
+<div class="footer">
+Crypto Pay Gateway | Development Prototype
+</div>
+
+</div>
+
+<script>
+function createPayment() {
+  const amount = Number(document.getElementById("amount").value);
+  const crypto = document.getElementById("crypto").value;
+  const network = document.getElementById("network").value;
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Please enter a valid payment amount.");
+    return;
+  }
+
+  if (crypto === "BTC" && network !== "Bitcoin") {
+    alert("Bitcoin must use the Bitcoin network.");
+    return;
+  }
+
+  if (crypto === "USDT" && network !== "BEP20") {
+    alert("USDT currently supports BEP20 in this prototype.");
+    return;
+  }
+
+  document.getElementById("details").innerText =
+    "Amount: " + amount + " " + crypto +
+    "\nNetwork: " + network;
+
+  document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
